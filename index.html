@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Justin Marks — Oklahoma City</title>
+<meta name="description" content="Justin Marks of Oklahoma City. Practicing nihilist. Professional kindness. Projects, goals, and the philosophy behind them.">
+<style>
+  :root{
+    --bg:#050807; --panel:#0b100d; --line:#1d2b21;
+    --green:#00e065; --green-dim:#0a3d22; --ink:#e8f2ea; --muted:#9db8a6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden;}
+  #rain{position:fixed;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none;z-index:0;}
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 18px 56px;}
+  .mono{font-family:'Courier New',Courier,monospace;}
+  header{text-align:center;padding:26px 0 8px;}
+  .kicker{color:var(--green);letter-spacing:5px;font-size:.78rem;text-transform:uppercase;}
+  h1{font-size:2.6rem;letter-spacing:2px;margin:10px 0 2px;font-weight:bold;}
+  .tagline{color:var(--muted);font-style:italic;font-size:1.05rem;}
+  .hero{margin:26px auto 6px;max-width:520px;border:1px solid var(--green-dim);border-radius:14px;overflow:hidden;box-shadow:0 0 44px rgba(0,224,101,.14);}
+  .hero img{display:block;width:100%;height:auto;}
+  .hero figcaption{padding:10px 14px;font-size:.85rem;color:var(--muted);text-align:center;background:var(--panel);}
+  section{background:rgba(11,16,13,.88);border:1px solid var(--line);border-radius:14px;padding:24px 20px;margin-top:22px;}
+  h2{font-size:1.35rem;color:var(--green);margin-bottom:12px;letter-spacing:1px;}
+  h2 .mono{font-size:.8rem;color:var(--muted);letter-spacing:3px;display:block;margin-bottom:4px;}
+  p{margin-bottom:12px;}
+  p:last-child{margin-bottom:0;}
+  .bigline{font-size:1.25rem;text-align:center;padding:8px 0 2px;}
+  .bigline strong{color:var(--green);}
+  .project{border-top:1px dashed var(--line);padding:16px 0 4px;}
+  .project:first-of-type{border-top:none;padding-top:4px;}
+  .project h3{font-size:1.08rem;margin-bottom:4px;}
+  .project .goal{color:var(--muted);font-size:.95rem;}
+  .project .goal b{color:var(--green);font-weight:normal;}
+  .stats{display:flex;gap:8px;margin-top:22px;width:100%;box-sizing:border-box;}
+  .stat{flex:1 1 0;min-width:0;box-sizing:border-box;background:rgba(11,16,13,.88);border:1px solid var(--green-dim);border-radius:12px;padding:14px 6px 12px;text-align:center;box-shadow:0 0 30px rgba(0,224,101,.08);}
+  .stat .num{font-size:2.4rem;line-height:1;color:var(--green);}
+  .stat .lbl{margin-top:7px;font-size:.78rem;letter-spacing:.5px;text-transform:uppercase;overflow-wrap:break-word;}
+  .stat .sub{color:var(--muted);font-size:.75rem;margin-top:2px;overflow-wrap:break-word;}
+  .rhythm{margin-top:14px;background:#07130b;border:1px solid var(--green-dim);border-radius:12px;padding:14px;text-align:center;font-size:1.02rem;}
+  .rhythm b{color:var(--green);font-weight:normal;}
+  @media (max-width:480px){ .stat .num{font-size:2rem;} .stat .lbl{font-size:.7rem;} .stat .sub{font-size:.68rem;} }
+  .goal-banner{text-align:center;border:1px solid var(--green-dim);border-radius:12px;padding:18px 14px;margin-top:6px;background:#07130b;}
+  .goal-banner .num{font-size:2rem;color:var(--green);letter-spacing:1px;}
+  .goal-banner .sub{color:var(--muted);font-size:.95rem;}
+  .player{border:1px dashed var(--green-dim);border-radius:12px;padding:22px 16px;text-align:center;color:var(--muted);}
+  .player .note{font-size:1.05rem;color:var(--ink);}
+  .likes{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+  .like{border:1px solid var(--green-dim);background:#07130b;border-radius:999px;padding:9px 16px;font-size:1rem;}
+  .like span{color:var(--green);}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px;}
+  .shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);}
+  .shot img{display:block;width:100%;height:auto;}
+  .shot figcaption{padding:9px 12px;font-size:.86rem;color:var(--muted);}
+  .shot figcaption b{color:var(--ink);font-weight:normal;}
+  @media (max-width:520px){ .gallery{grid-template-columns:1fr;} }
+  body.locked{overflow:hidden;}
+  #gate{position:fixed;inset:0;z-index:50;background:rgba(3,5,4,.95);display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;transition:opacity .7s ease;}
+  #gate.open{opacity:0;pointer-events:none;}
+  .gate-big{font-size:2.5rem;letter-spacing:2px;line-height:1.15;}
+  .gate-sub{color:var(--muted);font-style:italic;margin-top:10px;font-size:1.05rem;}
+  #enterBtn{margin-top:30px;background:transparent;color:var(--green);border:1px solid var(--green);border-radius:999px;padding:16px 34px;font-size:1.05rem;letter-spacing:2px;cursor:pointer;font-family:'Courier New',Courier,monospace;box-shadow:0 0 26px rgba(0,224,101,.25);}
+  #enterBtn:hover{background:var(--green);color:#031007;}
+  .gate-note{margin-top:22px;color:var(--muted);font-size:.85rem;}
+  @media (max-width:480px){ .gate-big{font-size:1.8rem;} }
+  footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:28px;line-height:1.9;}
+  footer a{color:var(--green);text-decoration:none;}
+  a{color:var(--green);}
+  @media (max-width:480px){ h1{font-size:2rem;} .bigline{font-size:1.1rem;} }
+</style>
+<noscript><style>#gate{display:none;}</style></noscript>
+</head>
+<body class="locked">
+<div id="gate">
+  <div>
+    <div class="kicker mono">// before you scroll</div>
+    <div class="gate-big">COME ON IN</div>
+    <div class="gate-sub">The door's open — come see what I've made of it.</div>
+    <button id="enterBtn" type="button">OPEN HERE TO LEARN MORE →</button>
+  </div>
+</div>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="wrap">
+
+  <header>
+    <div class="kicker mono">Oklahoma City · Est. in the dirt, raised by the work</div>
+    <h1>JUSTIN MARKS</h1>
+    <p class="tagline">Practicing nihilist. Professional kindness.</p>
+  </header>
+
+  <figure class="hero">
+    <img src="justin-suit.png" alt="Justin Marks in a black suit and silver tie">
+    <figcaption class="mono">// nothing means anything — so make it count anyway</figcaption>
+  </figure>
+
+  <figure class="hero">
+    <img src="justin-okc.jpg" alt="Justin Marks in a suit, standing by the reflecting pool in Oklahoma City">
+    <figcaption class="mono">// my city — Oklahoma City</figcaption>
+  </figure>
+
+  <figure class="hero">
+    <img src="justin-work-original.jpg" alt="Justin Marks in work clothes, sitting on a brick planter wall, smiling">
+    <figcaption class="mono">// built in the field, not in an office</figcaption>
+  </figure>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="num mono">51</div>
+      <div class="lbl">Lawn Customers</div>
+      <div class="sub">on route, year-round</div>
+    </div>
+    <div class="stat">
+      <div class="num mono">8</div>
+      <div class="lbl">Christmas Light Jobs</div>
+      <div class="sub">done annually</div>
+    </div>
+    <div class="stat">
+      <div class="num mono">0</div>
+      <div class="lbl">Business Websites Built</div>
+      <div class="sub">just getting started</div>
+    </div>
+  </div>
+  <div class="rhythm"><b>WEEKLY</b> mowing through the heavy spring &amp; summer months · <b>EVERY OTHER WEEK</b> through fall &amp; winter</div>
+
+  <div class="player" style="margin-top:22px;">
+    <div class="note mono" style="margin-bottom:10px;">// 🎧 NOW PLAYING — THE SOUNDTRACK</div>
+    <div id="ytplayer" style="width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;"></div>
+    <div style="margin-top:10px;">The music starts when you open the site. <b>Don't want it? Hit pause right here</b> — it sits at the top so it's always in reach. Full track list in section 04 below.</div>
+  </div>
+
+  <section>
+    <h2><span class="mono">01</span>The Philosophy</h2>
+    <p class="bigline">Life doesn't come with meaning. <strong>That's the good news.</strong></p>
+    <p>I once went on a date with a really wonderful person who had a coffee cup that said, “Life is meaningless.” At the time I didn't think much of it — but it stayed with me, because of where I'd come from.</p>
+    <p>Up until that point in my life, I had been raised in about 20 years of Mormonism, also known as the LDS faith. After leaving that, I went looking for what I actually believed, and I explored different titles for it — agnosticism, atheism.</p>
+    <p>Leaving religious ideals behind made me start to wonder what else I had been taught that was never really mine — what other philosophies and principles I had been handed were potentially indoctrinating concepts. I remember looking up at the sky and saying to myself, “Is that the sky, or is that the ground?” If something that basic could be upside down, then everything I had been handed had to be questioned.</p>
+    <p>That's when the coffee cup came back to me, and I decided nihilism was the path for me. I decided that life essentially has no meaning — no real purpose built into anything that we do, nothing handed down to us from above.</p>
+    <p>And honestly, I found that freeing. If no meaning is given, then the meaning is mine to make — and the meaning I chose is kindness. That is my ethos for my life: working with customers and people, helping them grow and learn in whatever project we do together, with a mutual understanding of kindness between both of us.</p>
+    <p>Once you see it in religion, you start seeing it everywhere. I started to think about politics, and how alienating it is too — left and right, always in conflict, always one side set against the other. It is basically an organized system for dividing people against each other, and that old mantra of divide and conquer is very clearly implemented in it. It works the same way as religion's ideas of heaven and hell, except politics gives people the conservative and the liberal, the right and the left, and ideologies to divide under instead.</p>
+    <p>Every war should cease, everywhere. The real solution is <strong>kindness and peace amongst all humans</strong>.</p>
+    <p>I believe that we have so much potential as a society and as a human race to live in absolute prosperity. Whenever we decide as a people to stop putting energy into war and destruction and violence all over this earth, and focus more of our energy on peace and love, serenity and kindness, helping others, and pulling populations out of poverty, we will be living in a much happier, more wonderful world. And that is the world I dream of each day — for my four children.</p>
+    <p class="mono" style="color:var(--muted);font-size:.9rem;">No meaning given. All meaning made.</p>
+  </section>
+
+  <section>
+    <h2><span class="mono">02</span>The Projects</h2>
+
+    <div class="project">
+      <h3>🌳 Giving Tree Lawn Care, LLC</h3>
+      <p>Lawn care, tree work, and property maintenance across Oklahoma City — <strong>50 customers</strong> under management. Mowing runs <strong>weekly through the heavy spring and summer months</strong>, then <strong>every other week through fall and winter</strong> — the rhythm the grass actually needs.</p>
+      <p class="goal"><b>THE GOAL —</b> Be the crew OKC trusts with their homes: honest prices, finished work, every time.</p>
+    </div>
+
+    <div class="project">
+      <h3>🎄 Christmas Light Installs</h3>
+      <p>Full-service holiday lighting — measured, installed, and shining, paid up front and done right the first time.</p>
+      <p class="mono" style="color:var(--muted);font-size:.85rem;margin-top:14px;">// THE ROSTER — EIGHT HOUSES</p>
+      <p style="margin:4px 0;">1 · 220 ft — red, white &amp; green</p>
+      <p style="margin:4px 0;">2 · 165 ft — all warm white</p>
+      <p style="margin:4px 0;">3 · 65 ft — red &amp; green, front only</p>
+      <p style="margin:4px 0;">4 · 175 ft — warm white &amp; red, candy-cane columns</p>
+      <p style="margin:4px 0;">5 · 100 ft — red, white &amp; green</p>
+      <p style="margin:4px 0;">6 · 63 ft — full roofline</p>
+      <p style="margin:4px 0;">7 · Front + dormer</p>
+      <p style="margin:4px 0;">8 · Pattern still to be picked</p>
+      <p class="goal"><b>THE GOAL —</b> A season of roofs done on schedule, every house lit before its deadline.</p>
+    </div>
+
+    <div class="project">
+      <h3>💻 The Website Venture</h3>
+      <p>Most small businesses in OKC still don't have a real website. I build them one — designed, written, and live — for a flat monthly rate a small business can actually afford.</p>
+      <p class="goal"><b>THE GOAL —</b> Get Oklahoma City's no-website businesses online, one honest site at a time.</p>
+    </div>
+
+    <div class="project">
+      <h3>🏡 New-Homeowner Leads</h3>
+      <p>I track Oklahoma City home sales and package fresh new-homeowner leads for the local businesses that serve them.</p>
+      <p class="goal"><b>THE GOAL —</b> Connect new neighbors with good local pros, fast — everybody wins.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="mono">03</span>The Leads</h2>
+    <p>Everything above runs on leads — lists I build, verify, and grow every single day. This is the engine:</p>
+
+    <div class="project">
+      <h3>🏡 New-Homeowner Leads — <span class="mono" style="color:var(--green);">2,693</span></h3>
+      <p>Every fresh home sale in Oklahoma City, tracked and packaged for the local businesses that serve new homeowners.</p>
+    </div>
+
+    <div class="project">
+      <h3>🏊 Pool-Owner Properties — <span class="mono" style="color:var(--green);">6,741</span></h3>
+      <p>Thousands of OKC-area homes with pools across Oklahoma City, Norman, Moore, and Edmond — harvested and mapped.</p>
+    </div>
+
+    <div class="project">
+      <h3>🏠 Long-Time Homeowners — <span class="mono" style="color:var(--green);">577</span></h3>
+      <p>Single-story ranch homes owned by the same person for 20+ years — the neighbors most likely to need a hand with the yard and the trees.</p>
+    </div>
+
+    <div class="project">
+      <h3>💻 No-Website Businesses — <span class="mono" style="color:var(--green);">4,261</span></h3>
+      <p>Oklahoma City businesses with no real website, researched one by one — the pipeline behind the website venture.</p>
+    </div>
+
+    <div class="project">
+      <h3>🔎 The Never-Contacted Search</h3>
+      <p>The newest ambition, running every day: an aggressive sweep of the whole Oklahoma City metro — trades, shops, restaurants, churches, offices, neighborhood by neighborhood — hunting down new potential customers we have <b>never contacted before</b>. Fresh businesses, fresh listings, newly published contacts, each one verified and added to a growing pool of future customers. The rule is simple: if we've ever reached out to them, they don't go on the list. Every name on it is a first conversation waiting to happen.</p>
+      <p class="goal"><b>THE GOAL —</b> Never run out of new people to help. The pool grows daily, so the next customer is always already found.</p>
+    </div>
+
+    <p class="mono" style="color:var(--muted);font-size:.9rem;margin-top:14px;">Lists grow daily. Every entry verified — no source, no statement.</p>
+  </section>
+
+  <section>
+    <h2><span class="mono">04</span>The Soundtrack</h2>
+    <p>Music I like, streaming right here — a playlist, not just one song. It starts when you open the site, plays through track by track, and loops back to the top.</p>
+    <div class="player">
+      <div class="note">🎧 The playlist — the player itself is at the very top of this page, so you can pause it the moment you land:</div>
+      <div style="margin-top:6px;line-height:1.9;">1. “The Trip” — Still Corners<br>2. “Defense” — Panda Bear<br>3. “ACCELERANDO” — Grimes<br>4. “Deadhead” — Foxwarren<br>5. “Outro” — M83<br>6. “Vampire Empire” — Big Thief<br>7. “Demolition Man” — Boko Yout<br>8. “Mr Noah” — Panda Bear<br>9. “Live How You Like” — F4MUSIC<br>10. “This Is The New Shit” — Marilyn Manson</div>
+      <div style="margin-top:8px;">Streaming via YouTube · playlist on loop</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="mono">05</span>Things I Like</h2>
+    <div class="project" style="margin-top:18px;">
+      <h3>₿ Bitcoin Is Freedom Technology</h3>
+      <p>Money that no government can print into dust, no bank can freeze, and no border can stop — open to anybody on Earth with a phone, no permission asked. Satoshi Nakamoto built it, gave it away, and vanished. The most powerful gift ever left on the internet.</p>
+    </div>
+    <div class="gallery" style="margin-top:14px;">
+      <figure class="shot">
+        <img src="gallery/bitcoin-coin.jpg" alt="A gold physical Bitcoin coin with the Bitcoin symbol, shot from a low angle on a dark surface">
+        <figcaption><b>Bitcoin</b> — money nobody can print, freeze, or take</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/satoshi-1.jpg" alt="The bronze Satoshi Nakamoto statue in Budapest, a hooded figure with a polished gold face on a pedestal engraved with his name">
+        <figcaption><b>Satoshi Nakamoto</b> — his statue in Budapest. Nobody knows his face, so the face is a mirror: we are all Satoshi</figcaption>
+      </figure>
+      <div class="mono" style="grid-column:1/-1;color:var(--green);letter-spacing:2px;padding-top:8px;">// THE PATRON SAINTS OF MAKING YOUR OWN MEANING</div>
+      <figure class="shot">
+        <img src="gallery/kaufman-young.jpg" alt="Young Andy Kaufman with curly dark hair and light stubble, wearing a pink blazer over a blue checked shirt and red tee, gazing off to the side with a deadpan expression">
+        <figcaption><b>Andy Kaufman</b>, young and deadpan in the pink blazer — nobody ever knew if he was joking</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/man-on-the-moon-1.webp" alt="Jim Carrey as Andy Kaufman standing in a circular spotlight against a red stage curtain, wide-eyed, wearing a checkered blazer over a blue shirt and black turtleneck">
+        <figcaption><b>Man on the Moon</b> (1999) — Jim Carrey as Andy Kaufman, alone in the spotlight</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/radiohead-close-1.jpg" alt="Close-up of Thom Yorke singing with his eyes closed, head tilted back, a microphone on a stand beside him and teal stage lights behind">
+        <figcaption><b>Radiohead</b> — Thom Yorke up close, eyes shut, lost in the song</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/panda-bear-1.jpg" alt="Panda Bear (Noah Lennox) in profile singing into a microphone, his face lit green, hands on electronic equipment, red stage backdrop">
+        <figcaption><b>Panda Bear</b> — Noah Lennox in profile, green-lit, hands on the machines</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/oliver-tree.jpg" alt="Black-and-white photo of Oliver Tree with his bowl cut and long hair, mustache, grinning into a podcast microphone against a fur backdrop, with the words 'OLIVER TREE 1993 – 2026' printed across the bottom">
+        <figcaption><b>Oliver Tree</b> — bowl cut, mustache, grinning into the podcast mic, in black and white</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/bo-burnham-1.jpg" alt="Bo Burnham alone on a dark stage in a gray sweater, holding a microphone in both hands">
+        <figcaption><b>Bo Burnham</b> — alone on a dark stage with nothing but a microphone</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/bo-burnham-2.jpg" alt="Bo Burnham performing in Make Happy under purple stage light, microphone in one hand, gesturing with the other">
+        <figcaption><b>Make Happy</b> — the special that closes by asking, “Are you happy?” — and actually meaning it</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/bo-burnham-3.jpg" alt="Bo Burnham in Inside, seated at a keyboard in a dark room lit by a disco ball and green star lights, wearing sunglasses">
+        <figcaption><b>Inside</b> — written, shot, performed, and edited by Bo alone in one room. A masterpiece made in isolation</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/the-whale-1.webp" alt="Close-up of Brendan Fraser as Charlie in The Whale, blue eyes looking off to the side, his kitchen blurred behind him">
+        <figcaption><b>The Whale</b> (2022) — Brendan Fraser as Charlie, who never stops insisting people are incapable of not caring</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <img src="gallery/armageddon-2.jpg" alt="The crew of Armageddon in orange NASA flight suits walking to the shuttle, Bruce Willis front and center, Ben Affleck smiling beside him, Owen Wilson carrying his helmet">
+        <figcaption><b>Armageddon</b> (1998) — the walk. Harry Stamper and his drillers, off to save the world</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/grimes-met.jpg" alt="Grimes at the 2021 Met Gala in a chrome face mask and pointed elf-ear prosthetics, pearl dots across her forehead, a biomechanical-patterned bodysuit, holding a broadsword over her shoulder">
+        <figcaption><b>Grimes</b> — Met Gala 2021: chrome mask, elf ears, and a broadsword. Nobody else on Earth shows up like this</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/bill-hicks-1.webp" alt="Black-and-white photo of Bill Hicks in profile on stage, holding a microphone and a lit cigarette, smoke curling up through the spotlights">
+        <figcaption><b>Bill Hicks</b> — in black and white, cigarette in hand, telling the truth nobody wanted to hear</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/george-carlin-1.jpg" alt="George Carlin on a black stage in a black t-shirt, white beard, hands spread around his microphone mid-sentence">
+        <figcaption><b>George Carlin</b> — “It's a big club, and you ain't in it”</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/big-thief-1.png" alt="Big Thief performing under red stage lights and haze, Adrianne Lenker at an acoustic guitar in front, the guitarist and drummer behind her">
+        <figcaption><b>Big Thief</b> — the whole band in the red haze, Adrianne Lenker out front. Their “Vampire Empire” rides at track six on this site</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/adam-brisbin.jpg" alt="A young Adam Brisbin in a rust-red jacket playing a white Telecaster, looking off to the side, in a warm film-photo portrait">
+        <figcaption><b>Adam Brisbin</b> — guitarist. I went to high school with Adam, and I always looked up to him and admired him. He traveled from the Lone Star State of Texas all the way to New York, and he lives there now, making his life as a musician. He plays with restraint and feel — every note there to serve the song, nothing wasted. Watching somebody from your own halls go on to make real art is its own kind of proof: it's possible.</figcaption>
+      </figure>
+
+      <figure class="shot">
+        <img src="gallery/pink-floyd.webp" alt="Black and white photo of the four members of Pink Floyd standing outdoors">
+        <figcaption><b>Pink Floyd</b> — the four of them, before the wall went up</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/eraserhead.jpg" alt="Henry Spencer from Eraserhead, his tall hair lit against a dark grainy background">
+        <figcaption><b>Eraserhead</b> (1977) — in heaven, everything is fine</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/eyes-wide-shut-kidman.webp" alt="Close-up of Nicole Kidman as Alice Harford in Eyes Wide Shut, blonde waved hair, looking straight at the camera, blue light and a candle flame behind her">
+        <figcaption><b>Eyes Wide Shut</b> — Nicole Kidman as Alice Harford. Kubrick's last film, and she owns every frame she's in</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/bicentennial-man.jpg" alt="Andrew, the gold android from Bicentennial Man, standing beside Sir Richard Martin, who stands with his arms crossed in a dark suit">
+        <figcaption><b>Bicentennial Man</b> (1999) — Andrew, the gold android Robin Williams gave a soul, standing beside Sir Richard Martin (Sam Neill). A machine spends two hundred years learning how to be human — and chooses to be kind</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/patch-adams.jpg" alt="Robin Williams as Patch Adams in a white doctor's coat with cotton swabs stuck in his hair, while a young hospital patient holds a red clown nose to his face">
+        <figcaption><b>Patch Adams</b> (1998) — Robin Williams as the doctor who treated laughter as medicine, cotton swabs in his hair while a young patient holds the clown nose to his face. Kindness as a practice, not a slogan</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/david-foster-wallace-bw.jpg" alt="Black-and-white close portrait of David Foster Wallace in oval glasses, shaggy dark hair and stubble beard, wearing a dark sweatshirt over a white collar, looking straight at the camera">
+        <figcaption><b>David Foster Wallace</b> — the writer. Glasses, that stare, and the most awake mind of his generation; <i>Infinite Jest</i> is the mountain, and everything he wrote is about paying attention</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/the-giver.jpg" alt="The hardcover of The Giver by Lois Lowry on a wooden table, its black cover showing an old bearded man's face, the title at the top and the gold Newbery Medal seal at the bottom">
+        <figcaption><b>The Giver</b> (1993) — Lois Lowry's book, the Newbery medal right on the cover. A world that traded pain away and lost feeling along with it — and one old man carrying every memory nobody else would hold</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/cherdleys.jpg" alt="Cherdleys live comedy show poster: Chad Lebaron in a backwards gold mesh cap and small red-lensed sunglasses, hands framing his face, wearing an anime-print shirt against a pink background">
+        <figcaption><b>Cherdleys</b> — the YouTuber (Chad Lebaron), gold cap and red shades on his live-show poster. Deadpan characters, zero shame, fully committed to every bit</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/the-matrix.jpg" alt="The Matrix movie poster: Neo in a long black coat and sunglasses holding a rifle, Morpheus and Agent Smith behind him to the left and Trinity in black leather to the right, all against falling green digital rain with the title MATRIX at the bottom">
+        <figcaption><b>The Matrix</b> (1999) — Neo front and center in the long black coat, the green code raining down behind him. The red pill question: is the world you were handed the real one, or just the story you were told?</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="gallery/book-of-mormon-elder.jpg" alt="A stage photo from The Book of Mormon musical: a grinning missionary in a white shirt and black tie with an Elder name tag, holding up a copy of the Book of Mormon against a black background">
+        <figcaption><b>The Book of Mormon</b> — the South Park creators' musical: one grinning elder, holding the book up like it changes everything. Parker and Stone took the faith I was raised in and made it sing — irreverent, and weirdly affectionate at the same time</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div style="display:flex;gap:14px;margin-top:44px;align-items:stretch;flex-wrap:wrap;">
+    <figure style="flex:1 1 320px;margin:0;">
+      <img src="justin-train.webp" alt="Justin Marks on a train at golden hour, sunlight streaming through the window, sunglasses on, red beard, plaid shirt, open fields rolling past behind him" style="width:100%;height:100%;max-height:460px;object-fit:cover;border-radius:12px;display:block;">
+      <figcaption class="mono" style="text-align:center;margin-top:10px;">// the man himself — somewhere down the line, 2014</figcaption>
+    </figure>
+    <figure style="flex:1 1 220px;margin:0;">
+      <video src="justin-canyon.mp4" poster="justin-canyon-poster.jpg" autoplay muted loop playsinline controls style="width:100%;height:100%;max-height:460px;object-fit:cover;border-radius:12px;display:block;"></video>
+      <figcaption class="mono" style="text-align:center;margin-top:10px;">// arms open to all of it</figcaption>
+    </figure>
+  </div>
+
+  <footer>
+    <div>Justin Marks · Oklahoma City, Oklahoma</div>
+    <div>Giving Tree Lawn Care, LLC · <a href="tel:+14052264100">(405) 226-4100</a> · <a href="mailto:wemowyouryard@gmail.com">wemowyouryard@gmail.com</a></div>
+    <div class="mono" style="margin-top:10px;color:var(--green-dim);">// end of transmission — be kind anyway</div>
+  </footer>
+
+</div>
+<script>
+var ytTag=document.createElement('script');ytTag.src='https://www.youtube.com/iframe_api';document.head.appendChild(ytTag);
+var JM_PLAYLIST=['KDYPCs-9aO4','PsykN4BTm4c','AVu5p2DMIf8','-F7c7Es0nuM','kEOKb1lHNQE','sv6rZpGYBA4','dpBdwhIcM4M','RzJd171WN8s','sjD65pDJTRU','qHiApYKPSBs'];
+var jmPlayer=null,jmStarted=false,jmGateOpen=false;
+function jmTryPlay(){if(jmGateOpen&&jmPlayer&&jmPlayer.playVideo){try{jmPlayer.unMute();jmPlayer.playVideo();jmStarted=true;}catch(e){}}}
+function onYouTubeIframeAPIReady(){
+  jmPlayer=new YT.Player('ytplayer',{
+    playerVars:{autoplay:0,playsinline:1,rel:0},
+    events:{onReady:function(e){e.target.cuePlaylist(JM_PLAYLIST);e.target.setLoop(true);jmTryPlay();}}
+  });
+}
+function jmOpenGate(){
+  if(jmGateOpen)return;
+  jmGateOpen=true;
+  document.body.classList.remove('locked');
+  var g=document.getElementById('gate');
+  g.classList.add('open');
+  setTimeout(function(){g.style.display='none';},750);
+  jmTryPlay();
+}
+document.getElementById('enterBtn').addEventListener('click',jmOpenGate);
+document.addEventListener('pointerdown',function(){if(jmGateOpen&&!jmStarted)jmTryPlay();});
+document.addEventListener('keydown',function(){if(!jmStarted)jmTryPlay();});
+</script>
+<script>
+(function(){
+  var c=document.getElementById('rain'),x=c.getContext('2d'),cols,drops,W,H;
+  var chars='01';
+  function size(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;cols=Math.floor(W/16);drops=[];for(var i=0;i<cols;i++)drops[i]=Math.random()*H/16;}
+  size();window.addEventListener('resize',size);
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(){
+    x.fillStyle='rgba(5,8,7,0.08)';x.fillRect(0,0,W,H);
+    x.fillStyle='#00e065';x.font='14px monospace';
+    for(var i=0;i<cols;i++){
+      var ch=chars[Math.floor(Math.random()*chars.length)];
+      x.fillText(ch,i*16,drops[i]*16);
+      if(drops[i]*16>H&&Math.random()>0.975)drops[i]=0;
+      drops[i]+=0.35;
+    }
+  }
+  if(!reduce)setInterval(draw,50);else{draw();}
+})();
+</script>
+</body>
+</html>
