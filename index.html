@@ -68,6 +68,8 @@
   @media (max-width:480px){ .gate-big{font-size:1.8rem;} }
   footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:28px;line-height:1.9;}
   footer a{color:var(--green);text-decoration:none;}
+  .site-counter{text-align:center;color:var(--muted);font-size:.82rem;letter-spacing:2px;text-transform:uppercase;margin-top:18px;}
+  .site-counter span{color:var(--green);}
   a{color:var(--green);}
   @media (max-width:480px){ h1{font-size:2rem;} .bigline{font-size:1.1rem;} }
 </style>
@@ -366,6 +368,7 @@
     <div>Giving Tree Lawn Care, LLC · <a href="tel:+14052264100">(405) 226-4100</a> · <a href="mailto:wemowyouryard@gmail.com">wemowyouryard@gmail.com</a></div>
     <div class="mono" style="margin-top:10px;color:var(--green-dim);">// end of transmission — be kind anyway</div>
   </footer>
+  <div id="site-counter" class="site-counter mono">Site views — <span id="site-counter-count">…</span></div>
 
 </div>
 <script>
@@ -410,6 +413,16 @@ document.addEventListener('keydown',function(){if(!jmStarted)jmTryPlay();});
     }
   }
   if(!reduce)setInterval(draw,50);else{draw();}
+})();
+</script>
+<script>
+(function(){
+  var el=document.getElementById('site-counter-count');
+  if(!el)return;
+  fetch('https://thejustinmarks.goatcounter.com/counter/TOTAL.json')
+    .then(function(r){return r.json();})
+    .then(function(d){if(d&&d.count)el.textContent=d.count;})
+    .catch(function(){el.textContent='—';});
 })();
 </script>
 <script data-goatcounter="https://thejustinmarks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
