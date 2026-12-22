@@ -79,6 +79,26 @@
   .site-counter span{color:var(--green);}
   a{color:var(--green);}
   @media (max-width:480px){ h1{font-size:2rem;} .bigline{font-size:1.1rem;} }
+
+  .shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;}
+  @media (max-width:520px){ .shop-grid{grid-template-columns:1fr;} }
+  .shirt{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);}
+  .shirt img{display:block;width:100%;height:auto;}
+  .shirt .info{padding:14px 16px 16px;}
+  .shirt h3{font-size:1.25rem;margin-bottom:2px;}
+  .shirt .slogan{color:var(--muted);font-style:italic;margin-bottom:8px;}
+  .shirt .price{font-size:1.3rem;color:var(--green);font-weight:bold;}
+  .shirt .meta{color:var(--muted);font-size:.92rem;margin-top:4px;}
+  .shirt .orderlink{display:inline-block;margin-top:12px;background:transparent;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:9px 20px;font-family:'Courier New',Courier,monospace;font-size:.95rem;letter-spacing:1px;cursor:pointer;}
+  .shirt .orderlink:hover{background:var(--green);color:#031007;}
+  form.order{margin-top:22px;border-top:1px dashed var(--line);padding-top:18px;}
+  form.order h3{font-size:1.2rem;color:var(--green);letter-spacing:1px;margin-bottom:6px;}
+  form.order label{display:block;margin:14px 0 5px;font-size:1rem;}
+  form.order input,form.order select,form.order textarea{width:100%;box-sizing:border-box;background:#07130b;border:1px solid var(--green-dim);border-radius:8px;color:var(--ink);padding:12px;font-size:1rem;font-family:Georgia,'Times New Roman',serif;}
+  form.order textarea{min-height:84px;resize:vertical;}
+  #orderBtn{margin-top:18px;background:transparent;color:var(--green);border:1px solid var(--green);border-radius:999px;padding:14px 30px;font-size:1rem;letter-spacing:2px;cursor:pointer;font-family:'Courier New',Courier,monospace;}
+  #orderBtn:hover{background:var(--green);color:#031007;}
+  #orderMsg{margin-top:14px;font-size:1rem;}
 </style>
 <noscript><style>#gate{display:none;}</style></noscript>
 </head>
@@ -459,6 +479,94 @@
     </div>
   </section>
 
+  <section id="shop">
+    <h2><span class="mono">06</span>The Shop</h2>
+    <p class="bigline">Nothing matters. <strong>You might as well look good.</strong></p>
+    <p>Five nihilist tees, designed by me. Every shirt is <b>$30</b>, in sizes S&ndash;XXL. Ordering is simple: fill out the order form below and it lands straight in my inbox. I&rsquo;ll email you back to confirm your order and send you a PayPal payment link &mdash; payment is <b>not</b> taken on this page, and this page never asks for card or payment details. Once your payment lands, your shirt gets made and shipped to you.</p>
+    <div class="shop-grid">
+      <div class="shirt">
+        <img src="shop/the-void.webp" alt="The Void t-shirt: black tee with a dark empty circle above the words NOTHING MATTERS. and that&rsquo;s okay" loading="lazy">
+        <div class="info">
+          <h3>The Void</h3>
+          <div class="slogan">&ldquo;NOTHING MATTERS. and that&rsquo;s okay&rdquo;</div>
+          <div class="price">$30</div>
+          <div class="meta">Black tee &middot; Sizes S&ndash;XXL</div>
+          <button type="button" class="orderlink" data-shirt="The Void">ORDER THIS SHIRT</button>
+        </div>
+      </div>
+      <div class="shirt">
+        <img src="shop/everything-is-temporary.webp" alt="Everything Is Temporary t-shirt: white tee with a line drawing of a melting ice cube above the words EVERYTHING IS TEMPORARY including this shirt" loading="lazy">
+        <div class="info">
+          <h3>Everything Is Temporary</h3>
+          <div class="slogan">&ldquo;EVERYTHING IS TEMPORARY &mdash; including this shirt&rdquo;</div>
+          <div class="price">$30</div>
+          <div class="meta">White tee &middot; Sizes S&ndash;XXL</div>
+          <button type="button" class="orderlink" data-shirt="Everything Is Temporary">ORDER THIS SHIRT</button>
+        </div>
+      </div>
+      <div class="shirt">
+        <img src="shop/you-are-here.webp" alt="You Are Here t-shirt: charcoal tee with a white star chart above the words YOU ARE HERE. it doesn&rsquo;t matter" loading="lazy">
+        <div class="info">
+          <h3>You Are Here</h3>
+          <div class="slogan">&ldquo;YOU ARE HERE. &mdash; it doesn&rsquo;t matter&rdquo;</div>
+          <div class="price">$30</div>
+          <div class="meta">Charcoal tee &middot; Sizes S&ndash;XXL</div>
+          <button type="button" class="orderlink" data-shirt="You Are Here">ORDER THIS SHIRT</button>
+        </div>
+      </div>
+      <div class="shirt">
+        <img src="shop/have-a-day.webp" alt="Have A Day t-shirt: black tee with a distressed white deadpan face above the words HAVE A DAY." loading="lazy">
+        <div class="info">
+          <h3>Have A Day</h3>
+          <div class="slogan">&ldquo;HAVE A DAY.&rdquo;</div>
+          <div class="price">$30</div>
+          <div class="meta">Black tee &middot; Sizes S&ndash;XXL</div>
+          <button type="button" class="orderlink" data-shirt="Have A Day">ORDER THIS SHIRT</button>
+        </div>
+      </div>
+      <div class="shirt">
+        <img src="shop/swim-anyway.webp" alt="Swim Anyway t-shirt: olive tee with a goldfish in a bowl above the words THE UNIVERSE IS INDIFFERENT swim anyway" loading="lazy">
+        <div class="info">
+          <h3>Swim Anyway</h3>
+          <div class="slogan">&ldquo;THE UNIVERSE IS INDIFFERENT &mdash; swim anyway&rdquo;</div>
+          <div class="price">$30</div>
+          <div class="meta">Olive tee &middot; Sizes S&ndash;XXL</div>
+          <button type="button" class="orderlink" data-shirt="Swim Anyway">ORDER THIS SHIRT</button>
+        </div>
+      </div>
+    </div>
+    <form class="order" id="orderForm">
+      <h3>Order a shirt</h3>
+      <p style="color:var(--muted);">Send this in and I&rsquo;ll confirm by email with your PayPal payment link.</p>
+      <label for="oName">Your name</label>
+      <input id="oName" name="name" type="text" required autocomplete="name">
+      <label for="oEmail">Your email</label>
+      <input id="oEmail" name="email" type="email" required autocomplete="email">
+      <label for="oShirt">Shirt</label>
+      <select id="oShirt" name="shirt" required>
+            <option value="The Void">The Void &mdash; $30</option>
+            <option value="Everything Is Temporary">Everything Is Temporary &mdash; $30</option>
+            <option value="You Are Here">You Are Here &mdash; $30</option>
+            <option value="Have A Day">Have A Day &mdash; $30</option>
+            <option value="Swim Anyway">Swim Anyway &mdash; $30</option>
+      </select>
+      <label for="oSize">Size</label>
+      <select id="oSize" name="size" required>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+      </select>
+      <label for="oQty">Quantity</label>
+      <input id="oQty" name="quantity" type="number" min="1" max="20" value="1" required>
+      <label for="oAddr">Shipping address</label>
+      <textarea id="oAddr" name="address" required autocomplete="street-address" placeholder="Street, city, state, ZIP"></textarea>
+      <button id="orderBtn" type="submit">SEND MY ORDER &rarr;</button>
+      <div id="orderMsg" role="status"></div>
+    </form>
+  </section>
+
   <div style="display:flex;gap:14px;margin-top:44px;align-items:stretch;flex-wrap:wrap;">
     <figure style="flex:1 1 320px;margin:0;">
       <img src="justin-train.webp" alt="Justin Marks on a train at golden hour, sunlight streaming through the window, sunglasses on, red beard, plaid shirt, open fields rolling past behind him" style="width:100%;height:100%;max-height:460px;object-fit:cover;border-radius:12px;display:block;">
@@ -533,5 +641,53 @@ document.addEventListener('keydown',function(){if(!jmStarted)jmTryPlay();});
 })();
 </script>
 <script data-goatcounter="https://thejustinmarks.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var form=document.getElementById('orderForm');
+  if(!form)return;
+  var sel=document.getElementById('oShirt');
+  var links=document.querySelectorAll('.orderlink');
+  for(var i=0;i<links.length;i++){
+    links[i].addEventListener('click',function(){
+      sel.value=this.getAttribute('data-shirt');
+      form.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  }
+  var btn=document.getElementById('orderBtn'),msg=document.getElementById('orderMsg');
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var qty=parseInt(document.getElementById('oQty').value,10)||1;
+    var data={
+      name:document.getElementById('oName').value.trim(),
+      email:document.getElementById('oEmail').value.trim(),
+      shirt:sel.value,
+      size:document.getElementById('oSize').value,
+      quantity:qty,
+      price_each:'$30',
+      order_total:'$'+(qty*30),
+      shipping_address:document.getElementById('oAddr').value.trim(),
+      _subject:'New t-shirt order - '+sel.value+' ('+document.getElementById('oName').value.trim()+')',
+      _template:'table',
+      _captcha:'false'
+    };
+    btn.disabled=true;btn.textContent='SENDING...';msg.textContent='';
+    fetch('https://formsubmit.co/ajax/wemowyouryard@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(data)
+    }).then(function(r){
+      if(!r.ok)throw new Error('send failed');
+      return r.json();
+    }).then(function(){
+      form.reset();
+      msg.innerHTML='Order sent &mdash; thank you! I&rsquo;ll email you back shortly to confirm and send your PayPal payment link.';
+      btn.disabled=false;btn.textContent='SEND MY ORDER \u2192';
+    }).catch(function(){
+      msg.innerHTML='Something went wrong sending that. Please email your order to <a href="mailto:wemowyouryard@gmail.com">wemowyouryard@gmail.com</a> or call/text <a href="tel:+14052264100">(405) 226-4100</a> and I&rsquo;ll take care of you.';
+      btn.disabled=false;btn.textContent='SEND MY ORDER \u2192';
+    });
+  });
+})();
+</script>
 </body>
 </html>
